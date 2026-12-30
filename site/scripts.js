@@ -9,29 +9,36 @@
   if (!ctx) return;
 
   var still = matchMedia('(prefers-reduced-motion: reduce)');
-  var W, H, cell, cols, rows, mask, lit, digit, drops, sprites, dpr, calm;
+  var W, H, cell, cols, rows, mask, tone, lit, digit, drops, sprites, dpr, calm;
   var visible = true, frame = 0, last = 0;
-  var SHADES = ['#10294a', '#1c4a80', '#4aa8ff', '#8ccaff', '#f0f8ff'];
+  // The first five are the rain. The last four color the name from top to bottom.
+  var SHADES = ['#17164a', '#2a3aa6', '#2bd4ff', '#fff7c9', '#ffffff', '#fff27a', '#ffd21f', '#ff8f1f', '#ff4141'];
 
   function setup() {
     W = hero.clientWidth; H = hero.clientHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = W * dpr; canvas.height = H * dpr;
     var size = parseFloat(getComputedStyle(name).fontSize);
-    cell = Math.max(4, Math.round(size / 19));
+    cell = size / 16; // the pixel font is 8 dots tall, so each dot is 2 by 2 digits
     cols = Math.ceil(W / cell); rows = Math.ceil(H / cell);
 
     // Draw the heading once, off screen, exactly where the page puts it.
     var m = document.createElement('canvas'); m.width = W; m.height = H;
     var c = m.getContext('2d', { willReadFrequently: true });
     var box = hero.getBoundingClientRect(), style = getComputedStyle(name);
-    c.font = style.fontWeight + ' ' + size + 'px Archivo, sans-serif';
+    c.font = style.fontWeight + ' ' + size + 'px "Press Start 2P", monospace';
     if ('letterSpacing' in c) c.letterSpacing = style.letterSpacing;
     c.textBaseline = 'alphabetic';
+    tone = new Uint8Array(rows);
     name.querySelectorAll('span').forEach(function (s) {
-      var r = s.getBoundingClientRect(), t = c.measureText(s.textContent);
+      var word = s.textContent.toUpperCase(), r = s.getBoundingClientRect(), t = c.measureText(word);
       var asc = t.fontBoundingBoxAscent, desc = t.fontBoundingBoxDescent;
-      c.fillText(s.textContent, r.left - box.left, r.top - box.top + (r.height - asc - desc) / 2 + asc);
+      var base = r.top - box.top + (r.height - asc - desc) / 2 + asc;
+      c.fillText(word, r.left - box.left, base);
+      for (var k = 0; k < rows; k++) {
+        var part = ((k + .5) * cell - (base - size)) / size;
+        if (part > -.2 && part < 1.2) tone[k] = Math.max(0, Math.min(3, part * 4 | 0));
+      }
     });
     var px = c.getImageData(0, 0, W, H).data;
     mask = new Uint8Array(cols * rows); lit = new Uint8Array(cols * rows); digit = new Uint8Array(cols * rows);
@@ -69,7 +76,7 @@
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < lit.length; i++) if (lit[i]) put(lit[i] > 1 ? 3 : 2, i, i % cols, i / cols | 0);
+    for (var i = 0; i < lit.length; i++) if (lit[i]) put(lit[i] > 1 ? 3 : 5 + tone[i / cols | 0], i, i % cols, i / cols | 0);
     for (var x = 0; x < cols; x++) {
       var d = drops[x], head = d.y | 0;
       for (var n = 0; n < d.len; n++) {
@@ -88,9 +95,10 @@
       for (var y = from; y <= d.y && y < rows; y++) if (mask[y * cols + x]) lit[y * cols + x] = 2;
       if (d.y - d.len > rows) { d.y = -Math.random() * rows * .8; d.len = 6 + Math.random() * 16 | 0; }
     }
+    for (var f = 0; f < lit.length; f++) if (lit[f] > 1 && Math.random() < .08) lit[f] = 1;
     for (var k = 0; k < cols * rows / 260; k++) {
       var i = Math.random() * lit.length | 0;
-      digit[i] ^= 1; if (lit[i] > 1) lit[i] = 1;
+      digit[i] ^= 1;
     }
   }
 
@@ -132,5 +140,5 @@
   document.addEventListener('visibilitychange', run);
   still.addEventListener('change', start);
 
-  Promise.all([document.fonts.load('800 100px Archivo'), document.fonts.load('600 12px "JetBrains Mono"')]).then(start, start);
+  Promise.all([document.fonts.load('400 100px "Press Start 2P"'), document.fonts.load('600 12px "JetBrains Mono"')]).then(start, start);
 })();
