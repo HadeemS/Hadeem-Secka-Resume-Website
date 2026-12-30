@@ -1,3 +1,16 @@
+# Hadeem Secka, resume site
+
+The new site is in [`site/`](site/): plain HTML, CSS and JavaScript, with nothing to build.
+Netlify publishes that folder (see `netlify.toml`).
+
+- To look at it on your computer: `npx serve site`
+- To change the resume: replace `site/resume/Hadeem_Secka_Resume.pdf` and keep the name.
+- Project pictures are in `site/img/`, 960 by 600.
+
+Everything outside `site/` is the earlier GitHub Pages version. Its notes follow.
+
+---
+
 # Hadeem Secka - Resume Portfolio Website
 
 A modern, high-energy portfolio website with a dark, tech-forward design and matrix background effect.

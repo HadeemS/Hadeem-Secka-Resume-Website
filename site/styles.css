@@ -1,0 +1,72 @@
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{--night:#07111f;--glyph:#4aa8ff;--page:#eef3f8;--ink:#0c1828;--soft:#4a5b70;--line:#c9d5e2;--link:#0a57c2;--gap:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ffb000;outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;z-index:5;background:#fff;padding:10px 14px}
+.skip:focus{left:8px}
+
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:0 var(--gap) clamp(28px,6vh,64px);background:var(--night);color:#e6f0fb;overflow:hidden}
+#rain{position:absolute;inset:0;width:100%;height:100%}
+.hero>:not(canvas){position:relative}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(16px,3vw,34px);padding-top:14px;margin-left:-2px}
+nav a{color:#e6f0fb;text-decoration:none;padding:11px 2px;font-weight:500}
+nav a:hover{text-decoration:underline}
+h1{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4vh 0;font-size:min(17.6vw,30svh,270px);line-height:.94;font-weight:800;font-stretch:100%;letter-spacing:-.01em;color:var(--glyph)}
+.rain-on h1{color:rgba(74,168,255,.26);transition:color 3s}
+.intro{display:grid;grid-template-columns:minmax(0,38rem) auto;justify-content:space-between;align-items:end;gap:24px 48px}
+.intro>p:first-child{font-size:clamp(1.125rem,1.7vw,1.375rem);line-height:1.5;text-wrap:pretty}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.cta a{color:#e6f0fb;padding:12px 0}
+.cta .button{background:#e6f0fb;color:var(--night);font-weight:600;text-decoration:none;padding:12px 20px;border-radius:4px}
+.cta .button:hover{background:#fff}
+
+section{padding:clamp(64px,10vw,130px) var(--gap) 0;max-width:1440px;margin:auto}
+#about{padding-bottom:clamp(64px,10vw,130px)}
+h2{font-size:clamp(2.1rem,5vw,4rem);line-height:1.02;font-weight:750;font-stretch:112%;letter-spacing:-.025em;margin-bottom:clamp(26px,4vw,52px)}
+h3{font-size:1.3125rem;line-height:1.25;font-weight:650;letter-spacing:-.01em}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(24px,3.4vw,52px)}
+.project img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:6px;background:#d5e0ec;margin-bottom:18px}
+.project p{max-width:34rem;margin-top:6px}
+.project .made,.when{font:500 .875rem/1.5 "JetBrains Mono",ui-monospace,monospace;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:0 24px}
+.links a{padding:9px 0;font-weight:550}
+.project .links{margin-top:4px}
+.more{margin-top:44px;font-size:1.1875rem}
+
+.job{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,3fr);gap:6px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.when{padding-top:3px}
+.org{color:var(--soft)}
+.job ul{margin-top:8px;max-width:44rem}
+.job li+li{margin-top:4px}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px)}
+.about p{max-width:36rem}
+.about p+p{margin-top:16px}
+.about h3{margin:30px 0 6px}
+.lead{font-size:1.3125rem;line-height:1.5}
+dl div{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2fr);gap:4px 20px;padding:13px 0;border-top:1px solid var(--line)}
+dl div:last-child{border-bottom:1px solid var(--line)}
+dt{font-weight:600}
+
+footer{background:var(--night);color:#e6f0fb;padding:clamp(64px,10vw,130px) var(--gap) clamp(36px,5vw,64px)}
+footer a{color:#e6f0fb}
+footer h2{margin-bottom:18px}
+.big{font-size:clamp(1.2rem,3.6vw,2.6rem);color:var(--glyph);overflow-wrap:anywhere}
+footer .links{margin-top:44px}
+
+@media (max-width:760px){
+  .intro,.projects,.about,.job{grid-template-columns:minmax(0,1fr)}
+  h1{justify-content:flex-start;padding:12vh 0 5vh}
+  .projects{gap:48px}
+  dl div{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{#rain,nav,.cta{display:none}.hero{min-height:0;background:none;color:#000}.rain-on h1,h1{color:#000}}

@@ -1,0 +1,4 @@
+# The site is plain HTML, CSS and JavaScript in /site. There is nothing to build.
+[build]
+  publish = "site"
+  command = ""
